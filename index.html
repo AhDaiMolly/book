@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <!--
+      严格 CSP：防 token 外传的关键。
+      connect-src 只允许 api.github.com —— 页面无法把 PAT 发往任何其它地方。
+      运行期不加载任何第三方脚本（依赖全部打进自有 bundle）。
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.github.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'"
+    />
+    <!-- viewport-fit=cover 让内容延伸到刘海/圆角区域，安全区由 CSS env() 处理 -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="description" content="书海沉浮 · 个人读书管理：书架、挑书、统计，数据存在自己的 GitHub 私有仓库。" />
+    <meta name="theme-color" content="#E8B4C0" />
+    <meta name="color-scheme" content="light" />
+
+    <!-- iOS「添加到主屏幕」全屏应用 -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="书海沉浮" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+    <!-- iOS 主屏图标只认 apple-touch-icon（180×180，不透明） -->
+    <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+
+    <!-- iOS 启动图：背景色与 manifest background_color 一致，避免启动白闪 -->
+    <link
+      rel="apple-touch-startup-image"
+      media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3)"
+      href="./icons/startup-1290x2796.png"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3)"
+      href="./icons/startup-1179x2556.png"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)"
+      href="./icons/startup-1284x2778.png"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)"
+      href="./icons/startup-1170x2532.png"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)"
+      href="./icons/startup-1125x2436.png"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)"
+      href="./icons/startup-828x1792.png"
+    />
+    <link
+      rel="apple-touch-startup-image"
+      media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)"
+      href="./icons/startup-750x1334.png"
+    />
+
+    <title>书海沉浮</title>
+    <script type="module" crossorigin src="./assets/index-C5bdm9vo.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bsjk6kPk.css">
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>「书海沉浮」需要开启 JavaScript 才能使用。</noscript>
+  </body>
+</html>
