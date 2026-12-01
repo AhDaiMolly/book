@@ -1,0 +1,296 @@
+/* ==================================================================
+   书海沉浮 · 全局样式与设计令牌
+   低饱和粉系；iOS 主屏全屏（safe-area 适配）；动效克制但有效果
+   ================================================================== */
+
+:root {
+  /* 粉系色板（低饱和） */
+  --pink-50: #fff6f8;
+  --pink-100: #fdeef1;
+  --pink-150: #fbe4ea;
+  --pink-200: #f6d7df;
+  --pink-300: #efc1cd;
+  --pink-400: #e3a9b8;
+  --pink-500: #d7909f;
+  --pink-600: #bf7385;
+  --pink-700: #9c5a6c;
+  --pink-800: #7a4653;
+
+  /* 语义色 */
+  --bg: #fff6f8;
+  --surface: #ffffff;
+  --surface-soft: #fdf7f8;
+  --surface-raised: #ffffff;
+  --line: #f2dfe4;
+  --line-strong: #e8ccd4;
+
+  --text: #4a3a40;
+  --text-dim: #8f7681;
+  --text-faint: #b39aa3;
+
+  --ok: #7fa98c;
+  --warn: #c9995c;
+  --err: #c4687a;
+
+  --shadow-sm: 0 1px 2px rgba(154, 90, 108, 0.06), 0 2px 8px rgba(154, 90, 108, 0.05);
+  --shadow-md: 0 4px 16px rgba(154, 90, 108, 0.09), 0 1px 3px rgba(154, 90, 108, 0.06);
+  --shadow-lg: 0 12px 32px rgba(154, 90, 108, 0.14), 0 2px 8px rgba(154, 90, 108, 0.08);
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+
+  --topbar-h: 44px;
+  --tabbar-h: 56px;
+
+  /* iOS 26.1 存在 env(safe-area-inset-top) 返回 0 的回归，这里用下限兜底 */
+  --safe-top: max(env(safe-area-inset-top), 20px);
+  --safe-bottom: max(env(safe-area-inset-bottom), 12px);
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  background: var(--bg);
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue',
+    'Microsoft YaHei', sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* 主屏应用禁止整页橡皮筋；滚动交给内部容器 */
+  overscroll-behavior-y: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+#app {
+  min-height: 100%;
+  height: -webkit-fill-available; /* iOS Safari 兜底 */
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input,
+textarea {
+  -webkit-appearance: none;
+  appearance: none;
+  border-radius: 0;
+}
+
+a {
+  color: var(--pink-700);
+  text-decoration: none;
+}
+
+/* 滚动容器：iOS 惯性滚动 + 不触发页面级橡皮筋 */
+.scroll-y {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+/* 通用卡片 */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--line);
+}
+
+/* 按钮基类 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: transform 0.16s var(--ease), box-shadow 0.16s var(--ease),
+    background-color 0.16s var(--ease), color 0.16s var(--ease);
+  user-select: none;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--pink-400) 0%, var(--pink-500) 100%);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(211, 138, 156, 0.34);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  box-shadow: none;
+}
+
+.btn-ghost {
+  background: var(--pink-100);
+  color: var(--pink-700);
+}
+
+.btn-ghost:disabled {
+  opacity: 0.5;
+}
+
+.btn-danger {
+  background: #fbecee;
+  color: var(--err);
+}
+
+.btn-plain {
+  background: transparent;
+  color: var(--text-dim);
+  min-height: 36px;
+  padding: 0 10px;
+  font-weight: 500;
+}
+
+/* 输入框 */
+.field {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 16px; /* 必须 ≥16px：小于 16px 时 iOS Safari 聚焦输入框会自动放大页面（P1-2） */
+  transition: border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+}
+
+.field::placeholder {
+  color: var(--text-faint);
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--pink-400);
+  box-shadow: 0 0 0 3px rgba(227, 169, 184, 0.22);
+}
+
+/* 小标题 */
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  text-transform: none;
+}
+
+/* 数量徽标 */
+.count-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--pink-150);
+  color: var(--pink-700);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* 动效：入场 */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  60% {
+    transform: scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -160% 0;
+  }
+  100% {
+    background-position: 260% 0;
+  }
+}
+
+/* 无障碍：尊重系统「减弱动态效果」 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

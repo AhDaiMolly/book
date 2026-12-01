@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-01T00:00:00.000Z",
+  "books": [],
+  "tags": [],
+  "settings": {
+    "sync": {
+      "repo_owner": "",
+      "repo_name": "",
+      "branch": "main",
+      "file_path": "books.json",
+      "last_synced_at": null,
+      "last_result": null
+    },
+    "ui": {
+      "sort": "rating_desc"
+    }
+  }
+}
